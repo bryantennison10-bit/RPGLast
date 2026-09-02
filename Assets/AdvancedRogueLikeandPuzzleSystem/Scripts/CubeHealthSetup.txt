@@ -1,0 +1,88 @@
+/*
+ * CUBE HEALTH SYSTEM - SETUP INSTRUCTIONS
+ * ==========================================
+ * 
+ * This system allows enemies to attack a cube instead of the player.
+ * The cube has its own health system with visual and audio feedback.
+ * 
+ * SETUP STEPS:
+ * ------------
+ * 
+ * 1. CREATE THE CUBE:
+ *    - In Unity Hierarchy, right-click → 3D Object → Cube
+ *    - Name it "TargetCube" or any name you prefer
+ *    - Position it where you want enemies to attack
+ * 
+ * 2. ADD CUBE HEALTH COMPONENT:
+ *    - Select the cube in Hierarchy
+ *    - Click "Add Component" in Inspector
+ *    - Search for "CubeHealth" and add it
+ * 
+ * 3. CONFIGURE CUBE HEALTH:
+ *    - Cube Name: Display name (e.g., "Target Cube")
+ *    - Max Health: Starting health (default: 100)
+ *    - Normal Color: Color when healthy (white)
+ *    - Damage Color: Color when damaged (red)
+ *    - Critical Color: Color when health is low (yellow)
+ *    - Destroy On Zero Health: Should cube be destroyed? (true/false)
+ *    - Destroy Delay: Time before destruction (2 seconds)
+ * 
+ * 4. ADD AUDIO (OPTIONAL):
+ *    - Add AudioSource component to cube if not present
+ *    - Assign damage sound clips in CubeHealth script
+ *    - Assign destroy sound clip
+ * 
+ * 5. ADD VISUAL EFFECTS (OPTIONAL):
+ *    - Create or import a particle effect for destruction
+ *    - Assign it to "Destroy Effect" field
+ * 
+ * 6. ENEMY SETUP:
+ *    - The SoldierController script has been modified
+ *    - Enemies will automatically target the cube if it exists
+ *    - No changes needed to existing enemy prefabs
+ * 
+ * TESTING:
+ * --------
+ * 1. Make sure your scene has:
+ *    - A cube with CubeHealth component
+ *    - Enemies with SoldierController
+ *    - GameCanvas_Controller for health UI
+ * 
+ * 2. Play the scene:
+ *    - Enemies should move toward the cube
+ *    - They will attack the cube instead of player
+ *    - Cube health will decrease with each hit
+ *    - Cube color changes based on health
+ *    - When health reaches 0, cube is destroyed
+ * 
+ * FEATURES:
+ * ---------
+ * ✓ Health System: Cube has max health and current health
+ * ✓ Visual Feedback: Color changes based on health percentage
+ * ✓ Audio Feedback: Damage and destruction sounds
+ * ✓ UI Integration: Shows health bar using GameCanvas_Controller
+ * ✓ Destruction: Cube can be destroyed with particle effects
+ * ✓ Enemy AI: Enemies automatically detect and attack cube
+ * 
+ * CUSTOMIZATION:
+ * --------------
+ * You can modify:
+ * - Health amount in Inspector
+ * - Colors for different health states
+ * - Attack range (in enemy settings)
+ * - Damage per hit (in enemy settings)
+ * - Visual and audio effects
+ * 
+ * TROUBLESHOOTING:
+ * ----------------
+ * - If enemies don't attack: Check that CubeHealth.instance is not null
+ * - If no health bar appears: Ensure GameCanvas_Controller exists in scene
+ * - If cube doesn't change color: Check that cube has a Renderer component
+ * - If no sound: Add AudioSource component and assign audio clips
+ */
+
+namespace AdvancedRogueLikeandPuzzleSystem
+{
+    // This file contains only documentation comments.
+    // No code implementation is needed here.
+}
